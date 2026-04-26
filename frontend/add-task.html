@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Form - To-Do App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="auth-container">
+        <h2 id="form-title">Add New Task</h2>
+        <div id="error-msg" class="error-msg hidden"></div>
+        
+        <form onsubmit="handleTaskForm(event)">
+            <input type="hidden" id="task-id" value="">
+            
+            <div class="form-group">
+                <label for="title">Title <span style="color:red">*</span></label>
+                <input type="text" id="title" class="form-control" placeholder="Task title" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" class="form-control" placeholder="Task details" rows="3"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="deadline">Deadline</label>
+                <input type="date" id="deadline" class="form-control">
+            </div>
+            
+            <div class="form-group">
+                <label for="status">Status</label>
+                <select id="status" class="form-control">
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn" style="margin-bottom: 1rem;">Save Task</button>
+            <button type="button" class="btn btn-secondary" onclick="window.location.href='dashboard.html'">Cancel</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth(true); // Require login
+        prefillTaskForm(); // Check if editing
+    </script>
+</body>
+</html>

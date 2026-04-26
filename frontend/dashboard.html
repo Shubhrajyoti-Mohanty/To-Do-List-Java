@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - To-Do App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <div class="header">
+            <h2>My Tasks</h2>
+            <div>
+                <button class="btn" style="width:auto; margin-right: 1rem;" onclick="window.location.href='add-task.html'">+ Add Task</button>
+                <button class="btn btn-secondary" style="width:auto;" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div id="tasks-grid" class="tasks-grid">
+            <!-- Tasks will be injected here via JavaScript -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth(true); // Require login to view dashboard
+        loadTasks();     // Load user tasks
+    </script>
+</body>
+</html>
